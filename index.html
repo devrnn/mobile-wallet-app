@@ -5110,4 +5110,153 @@ new MutationObserver(()=>{if(!overlay.classList.contains('open')&&(target||overl
 </script><style id="compact-wallet-currency-selector">
 #walletPanel #walletSelector{box-sizing:border-box;flex:0 0 auto!important;width:118px!important;min-width:0!important;max-width:48%!important;min-height:34px;font-size:11px!important;line-height:1.2!important;padding:5px 8px!important;border-radius:10px!important}
 </style>
+<style id="wallet-clean-edges-v1">
+:root{
+  --r-xs:10px; --r-sm:14px; --r-md:18px; --r-lg:24px; --r-pill:999px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.4,.64,1);
+  --edge:rgba(255,255,255,.07);
+  --edge-light:rgba(255,255,255,.10);
+}
+body.theme-light{ --edge:rgba(20,28,40,.09); --edge-light:rgba(255,255,255,.9); }
+
+/* ---------- crisp rendering ---------- */
+*{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+svg,canvas,img{ shape-rendering:geometricPrecision; image-rendering:auto; }
+.balance-card,.asset-list,.activity-panel,.exchange-transactions,.profit-summary-card,
+.profit-period-card,.cost-card,.tx-history-card,.market-chart-panel,.orderbook-panel,
+.market-action-card,.recent-trades-panel,.modal-card,.lock-card,.theme-card,.tx-card,
+.market-ticker-bar{
+  overflow:hidden;
+  isolation:isolate;
+  background-clip:padding-box;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+
+/* ---------- unified curved corners ---------- */
+.balance-card{ border-radius:var(--r-lg)!important; }
+.asset-list,.activity-panel,.exchange-transactions,.profit-summary-card,.cost-card,
+.tx-history-card,.market-chart-panel,.orderbook-panel,.market-action-card,
+.recent-trades-panel,.market-ticker-bar,.theme-card{ border-radius:var(--r-md)!important; }
+.profit-period-card,.tx-card,.modal-field,.preview-box,.confirm-summary,
+.send-recipient,.qr-address,.scan-status{ border-radius:var(--r-sm)!important; }
+.modal-card,.lock-card,.edit-panel{ border-radius:22px!important; }
+.action-btn,.modal-btn,.edit-btn,.menu-btn,.wallet-selector,.settings-select,
+.settings-btn-danger,.mac-submit-btn,.mac-input-field,.mac-total-row,
+.edit-row input,.wallet-global-action{ border-radius:13px!important; }
+.tr-btn,.mac-pct,.tv-tool,.max-btn,.send-max,.tx-filter,.contact-action{ border-radius:var(--r-xs)!important; }
+.icon-wrapper,.bitcoin-icon,.solana-icon,.eth-icon,.profile-avatar{
+  border-radius:13px!important; overflow:hidden; background-clip:padding-box;
+}
+.profile-avatar{ border-radius:50%!important; }
+.toast-notification{ border-radius:var(--r-sm)!important; }
+.slider,.slider:before,.wallet-bottom-dock,.wallet-dock-item,.mpm-badge,
+.transactions-count,.pull-indicator .refresh-capsule{ border-radius:var(--r-pill)!important; }
+
+/* ---------- clean hairline edges + soft depth ---------- */
+.balance-card,.asset-list,.activity-panel,.exchange-transactions,.profit-summary-card,
+.cost-card,.tx-history-card,.market-chart-panel,.orderbook-panel,.market-action-card,
+.recent-trades-panel,.market-ticker-bar,.modal-card,.lock-card{
+  border:1px solid var(--edge)!important;
+  box-shadow:0 1px 0 var(--edge-light) inset,0 18px 40px -26px rgba(0,0,0,.6)!important;
+}
+body.theme-light .balance-card,body.theme-light .asset-list,body.theme-light .activity-panel,
+body.theme-light .exchange-transactions,body.theme-light .profit-summary-card,
+body.theme-light .cost-card,body.theme-light .tx-history-card,
+body.theme-light .market-chart-panel,body.theme-light .orderbook-panel,
+body.theme-light .market-action-card,body.theme-light .recent-trades-panel,
+body.theme-light .modal-card{
+  box-shadow:0 1px 0 #fff inset,0 14px 34px -24px rgba(22,31,44,.22)!important;
+}
+.list-item,.settings-row,.contact-card,.tx-history-row{ border-bottom-color:var(--edge)!important; }
+.list-item:last-child,.settings-row:last-child{ border-bottom-color:transparent!important; }
+.list-item,.activity-swipe-row{ border-radius:var(--r-sm)!important; }
+
+/* inner dividers should never poke past rounded corners */
+.market-chart-header,.chart-timeframe-row,.tv-chart-toolbar,.chart-stats-strip,
+.orderbook-header,.rt-header{ border-radius:0; }
+.market-chart-panel>:first-child{ border-radius:var(--r-md) var(--r-md) 0 0; }
+.chart-canvas-area,.tv-chart-stage{ border-radius:0!important; }
+.market-ticker-bar .ticker-item:first-child{ border-radius:var(--r-md) 0 0 var(--r-md); }
+.market-ticker-bar .ticker-item:last-child{ border-radius:0 var(--r-md) var(--r-md) 0; }
+.mac-tab:first-child{ border-radius:var(--r-md) 0 0 0; }
+.mac-tab:last-child{ border-radius:0 var(--r-md) 0 0; }
+.ob-row,.rt-row{ border-radius:0; }
+
+/* ---------- smooth, consistent motion ---------- */
+.balance-card,.asset-list,.activity-panel,.action-btn,.modal-btn,.menu-btn,
+.theme-card,.tx-card,.list-item,.sidebar-item,.tr-btn,.mac-pct,.mac-tab,
+.ticker-item,.contact-action,.wallet-global-action,.settings-select{
+  transition:transform .35s var(--ease-out),background-color .22s ease,
+             border-color .22s ease,color .22s ease,box-shadow .3s ease,opacity .22s ease!important;
+}
+.action-btn:active,.modal-btn:active,.menu-btn:active,.mac-pct:active,
+.tr-btn:active,.mac-submit-btn:active{ transform:scale(.96)!important; }
+.balance-card:hover{ transform:translateY(-2px) translateZ(0)!important; }
+
+/* page entrance + staggered cards */
+.page-panel.panel-enter{ animation:wcPanelIn .5s var(--ease-out) both!important; }
+@keyframes wcPanelIn{
+  from{ opacity:0; transform:translate3d(0,14px,0) scale(.992); filter:blur(3px); }
+  to{ opacity:1; transform:none; filter:none; }
+}
+.page-panel.active .scroll-content>*:not(.dashboard-header){
+  animation:wcRise .6s var(--ease-out) both;
+}
+.page-panel.active .scroll-content>*:nth-child(2){ animation-delay:.04s }
+.page-panel.active .scroll-content>*:nth-child(3){ animation-delay:.09s }
+.page-panel.active .scroll-content>*:nth-child(4){ animation-delay:.14s }
+.page-panel.active .scroll-content>*:nth-child(5){ animation-delay:.19s }
+.page-panel.active .scroll-content>*:nth-child(n+6){ animation-delay:.24s }
+.asset-list .list-item{ animation:wcRise .55s var(--ease-out) both; }
+.asset-list .list-item:nth-child(2){ animation-delay:.05s }
+.asset-list .list-item:nth-child(3){ animation-delay:.10s }
+.asset-list .list-item:nth-child(4){ animation-delay:.15s }
+.asset-list .list-item:nth-child(5){ animation-delay:.20s }
+.asset-list .list-item:nth-child(6){ animation-delay:.25s }
+.asset-list .list-item:nth-child(7){ animation-delay:.30s }
+@keyframes wcRise{
+  from{ opacity:0; transform:translate3d(0,12px,0); }
+  to{ opacity:1; transform:none; }
+}
+
+/* modals: soft scale + fade */
+.modal-overlay,.lock-overlay{ transition:opacity .28s ease,visibility .28s ease!important; }
+.modal-overlay .modal-card,.lock-overlay .lock-card{
+  transform:translateY(18px) scale(.96)!important; opacity:0;
+  transition:transform .45s var(--ease-spring),opacity .25s ease!important;
+}
+.modal-overlay.open .modal-card,.lock-overlay.open .lock-card{
+  transform:none!important; opacity:1;
+}
+
+/* sidebar slide + toast */
+.sidebar{ transition:transform .42s var(--ease-out)!important; }
+.toast-notification{ transition:transform .42s var(--ease-spring),opacity .25s ease!important; }
+
+/* switches */
+.slider:before{ transition:transform .32s var(--ease-spring),background-color .2s ease!important; }
+
+/* tidy sidebar active pill */
+.sidebar-item{ border-radius:13px!important; }
+.sidebar-item.active::before{ border-radius:0 3px 3px 0!important; left:0!important; }
+
+/* scrollbars: slim + rounded */
+*{ scrollbar-width:thin; scrollbar-color:rgba(128,134,146,.3) transparent; }
+::-webkit-scrollbar{ width:8px; height:8px; }
+::-webkit-scrollbar-thumb{ background:rgba(128,134,146,.3); border-radius:99px; border:2px solid transparent; background-clip:padding-box; }
+
+/* clean focus rings that follow the curve */
+:focus-visible{ outline:2px solid rgba(120,130,150,.7)!important; outline-offset:2px!important; }
+
+@media(max-width:600px){
+  :root{ --r-lg:20px; --r-md:16px; }
+  .modal-card,.lock-card{ border-radius:20px!important; }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none!important; transition-duration:.01ms!important; }
+}
+</style>
+
 </body></html>
